@@ -9,7 +9,10 @@
                         <field name="instruction" readonly="1"/>
                     </div>
                     <group>
-                        <field name="reason" placeholder="Type here..." nolabel="1" rows="4"/>
+                        <field name="reason" placeholder="Type here..." nolabel="1" rows="4" colspan="2"
+                               invisible="action_type == 'reply'" required="action_type != 'reply'"/>
+                        <field name="reply_body" placeholder="Type here..." nolabel="1" colspan="2"
+                               invisible="action_type != 'reply'" required="action_type == 'reply'"/>
                         <field name="ticket_id" invisible="1"/>
                         <field name="action_type" invisible="1"/>
                     </group>

@@ -1,0 +1,1313 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* customer_ticket
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 22:00+0000\n"
+"PO-Revision-Date: 2026-12-22 22:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"<b>Important:</b> A delivered ticket is approved automatically if you "
+"neither approve it nor request a change within 10 days. We send you a "
+"reminder 3 days before."
+msgstr ""
+"<b>Wichtig:</b> Ein geliefertes Ticket wird automatisch genehmigt, wenn Sie "
+"es nicht innerhalb von 10 Tagen genehmigen oder eine Änderung anfordern. Wir"
+" senden Ihnen 3 Tage vorher eine Erinnerung."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid ""
+"<b>Important:</b> please approve this ticket or request a change. Without an"
+" answer it is approved automatically on"
+msgstr ""
+"<b>Wichtig:</b> Bitte genehmigen Sie dieses Ticket oder fordern Sie eine "
+"Änderung an. Ohne Antwort wird es automatisch genehmigt am"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<b>[Approved]:</b> The request has been approved."
+msgstr "<b>[Genehmigt]:</b> Die Anfrage wurde genehmigt."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<b>[Cancelled]:</b> The request has been cancelled."
+msgstr "<b>[Storniert]:</b> Die Anfrage wurde storniert."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<b>[Change Requested]:</b> Changes requested for this ticket."
+msgstr ""
+"<b>[Änderung angefordert]:</b> Für dieses Ticket wurden Änderungen "
+"angefordert."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"<b>[Delivered]:</b> Your request has been delivered. Please review the "
+"solution and confirm."
+msgstr ""
+"<b>[Geliefert]:</b> Ihre Anfrage wurde umgesetzt. Bitte prüfen und "
+"bestätigen Sie die Lösung."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<b>[Draft]:</b> Not sent yet. Support cannot see it."
+msgstr "<b>[Entwurf]:</b> Noch nicht gesendet. Der Support sieht es nicht."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"<b>[In Progress]:</b> Our development team has started working on your "
+"request."
+msgstr ""
+"<b>[In Bearbeitung]:</b> Unser Entwicklungsteam arbeitet an Ihrer Anfrage."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<b>[New]:</b> Your request has been received."
+msgstr "<b>[Neu]:</b> Ihre Anfrage ist eingegangen."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"<b>[On Hold]:</b> This ticket is on hold. Awaiting further info/action from "
+"your side."
+msgstr ""
+"<b>[Wartend]:</b> Dieses Ticket wartet auf weitere Informationen oder eine "
+"Aktion von Ihnen."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<b>[Queued]:</b> Your request has been reviewed and scheduled."
+msgstr "<b>[Eingeplant]:</b> Ihre Anfrage wurde geprüft und eingeplant."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"<b>[Under Review]:</b> We are currently evaluating the "
+"feasibility/optimization of this request."
+msgstr ""
+"<b>[In Prüfung]:</b> Wir prüfen derzeit die Machbarkeit/Optimierung dieser "
+"Anfrage."
+
+#. module: customer_ticket
+#: model:mail.template,body_html:customer_ticket.email_template_ticket_approval_warning
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #5cb85c; margin-top: 0;\">Please Review Your Ticket</h2>\n"
+"                <p>Dear <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                The solution for your ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> has been delivered, but we have not received your answer yet.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #d9edf7; border: 1px solid #bce8f1; padding: 12px; border-radius: 4px; margin: 15px 0; color: #31708f;\">\n"
+"                    <strong>Delivery Notes:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'The solution is ready for your review.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>If everything works, please approve the ticket. If something is not right, use the Request Change button.</p>\n"
+"\n"
+"                <p style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; color: #8a6d3b;\">\n"
+"                    <strong>Important:</strong> without an answer the ticket is approved automatically on <strong><t t-out=\"format_date(object.approval_deadline)\"/></strong>.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #5cb85c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        Review &amp; Approve Solution\n"
+"                    </a>\n"
+"                </div>\n"
+"\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Need a meeting to review the solution? You can book an appointment with your contact person directly:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Book a Review Meeting\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #5cb85c; margin-top: 0;\">Bitte prüfen Sie Ihr Ticket</h2>\n"
+"                <p>Guten Tag <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                Die Lösung für Ihr Ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> wurde geliefert, aber wir haben Ihre Antwort noch nicht erhalten.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #d9edf7; border: 1px solid #bce8f1; padding: 12px; border-radius: 4px; margin: 15px 0; color: #31708f;\">\n"
+"                    <strong>Liefernotizen:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'The solution is ready for your review.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Wenn alles funktioniert, genehmigen Sie bitte das Ticket. Falls etwas nicht stimmt, nutzen Sie die Schaltfläche Änderung anfordern.</p>\n"
+"\n"
+"                <p style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; color: #8a6d3b;\">\n"
+"                    <strong>Wichtig:</strong> Ohne Antwort wird das Ticket automatisch genehmigt am <strong><t t-out=\"format_date(object.approval_deadline)\"/></strong>.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #5cb85c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        Lösung prüfen &amp; genehmigen\n"
+"                    </a>\n"
+"                </div>\n"
+"\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Brauchen Sie einen Termin, um die Lösung zu prüfen? Sie können direkt bei Ihrem Ansprechpartner buchen:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Besprechung buchen\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+
+#. module: customer_ticket
+#: model:mail.template,body_html:customer_ticket.email_template_ticket_delivery
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #5cb85c; margin-top: 0;\">Solution Delivered!</h2>\n"
+"                <p>Dear <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                Great news! The development/solution for your ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> has been completed and delivered.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #d9edf7; border: 1px solid #bce8f1; padding: 12px; border-radius: 4px; margin: 15px 0; color: #31708f;\">\n"
+"                    <strong>Delivery Notes:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'The solution is ready for your review.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Please review the deployed solution. If everything works perfectly, you can approve and close the ticket from your portal.</p>\n"
+"\n"
+"                <p style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; color: #8a6d3b;\">\n"
+"                    <strong>Important:</strong> without an answer the ticket is approved automatically on <strong><t t-out=\"format_date(object.approval_deadline)\"/></strong>.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #5cb85c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        Review &amp; Approve Solution\n"
+"                    </a>\n"
+"                </div>\n"
+"\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Need a meeting to review the solution? You can book an appointment with your contact person directly:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Book a Review Meeting\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #5cb85c; margin-top: 0;\">Lösung geliefert!</h2>\n"
+"                <p>Guten Tag <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                Gute Nachrichten! Die Entwicklung/Lösung für Ihr Ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> wurde abgeschlossen und geliefert.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #d9edf7; border: 1px solid #bce8f1; padding: 12px; border-radius: 4px; margin: 15px 0; color: #31708f;\">\n"
+"                    <strong>Liefernotizen:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'The solution is ready for your review.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Bitte prüfen Sie die bereitgestellte Lösung. Wenn alles einwandfrei funktioniert, können Sie das Ticket in Ihrem Portal genehmigen und schließen.</p>\n"
+"\n"
+"                <p style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; color: #8a6d3b;\">\n"
+"                    <strong>Wichtig:</strong> Ohne Antwort wird das Ticket automatisch genehmigt am <strong><t t-out=\"format_date(object.approval_deadline)\"/></strong>.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #5cb85c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        Lösung prüfen &amp; genehmigen\n"
+"                    </a>\n"
+"                </div>\n"
+"\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Brauchen Sie einen Termin, um die Lösung zu prüfen? Sie können direkt bei Ihrem Ansprechpartner buchen:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Besprechung buchen\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+
+#. module: customer_ticket
+#: model:mail.template,body_html:customer_ticket.email_template_ticket_on_hold
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #d9534f; margin-top: 0;\">Ticket On Hold</h2>\n"
+"                <p>Dear <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                    Your ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> has been placed <strong>On Hold</strong> by our technical team.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; margin: 15px 0; color: #8a6d3b;\">\n"
+"                    <strong>Reason / Message from Team:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'Awaiting further information from your side.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Please open the ticket and use the <strong>Reply</strong> button to send us the necessary details, so we can resume our work.</p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #714B67; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        View Ticket Details\n"
+"                    </a>\n"
+"                </div>\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Need a meeting? You can book an appointment with your contact person directly:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Book a Review Meeting\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #d9534f; margin-top: 0;\">Ticket wartet</h2>\n"
+"                <p>Guten Tag <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                    Ihr Ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> wurde von unserem technischen Team auf <strong>Wartend</strong> gesetzt.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; margin: 15px 0; color: #8a6d3b;\">\n"
+"                    <strong>Grund / Nachricht des Teams:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'Awaiting further information from your side.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Bitte öffnen Sie das Ticket und senden Sie uns die nötigen Details über die Schaltfläche <strong>Antworten</strong>, damit wir weiterarbeiten können.</p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #714B67; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        Ticketdetails anzeigen\n"
+"                    </a>\n"
+"                </div>\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Brauchen Sie einen Termin? Sie können direkt bei Ihrem Ansprechpartner buchen:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Besprechung buchen\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+
+#. module: customer_ticket
+#: model:mail.template,body_html:customer_ticket.email_template_ticket_on_hold_reminder
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #d9534f; margin-top: 0;\">Your Ticket Is Waiting for You</h2>\n"
+"                <p>Dear <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                    Your ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> is still <strong>On Hold</strong>: we need your answer to continue.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; margin: 15px 0; color: #8a6d3b;\">\n"
+"                    <strong>Reason / Message from Team:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'Awaiting further information from your side.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Please open the ticket and use the <strong>Reply</strong> button to send us the necessary details, so we can resume our work.</p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #714B67; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        View Ticket Details\n"
+"                    </a>\n"
+"                </div>\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Need a meeting? You can book an appointment with your contact person directly:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Book a Review Meeting\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 20px; border-radius: 7px;\">\n"
+"                <h2 style=\"color: #d9534f; margin-top: 0;\">Ihr Ticket wartet auf Sie</h2>\n"
+"                <p>Guten Tag <t t-out=\"object.create_uid.name\"/>,</p>\n"
+"                <p>\n"
+"                    Ihr Ticket <strong><t t-out=\"object.ticket_number\"/> - <t t-out=\"object.name\"/></strong> ist weiterhin <strong>Wartend</strong>: Wir benötigen Ihre Antwort, um fortzufahren.\n"
+"                </p>\n"
+"\n"
+"                <div style=\"background-color: #fcf8e3; border: 1px solid #faebcc; padding: 12px; border-radius: 4px; margin: 15px 0; color: #8a6d3b;\">\n"
+"                    <strong>Grund / Nachricht des Teams:</strong><br/>\n"
+"                    <t t-out=\"object.confirmation_status or 'Awaiting further information from your side.'\"/>\n"
+"                </div>\n"
+"\n"
+"                <p>Bitte öffnen Sie das Ticket und senden Sie uns die nötigen Details über die Schaltfläche <strong>Antworten</strong>, damit wir weiterarbeiten können.</p>\n"
+"\n"
+"                <div style=\"margin: 25px 0; text-align: center;\">\n"
+"                    <a t-att-href=\"'%s/web#id=%s&amp;model=customer.ticket&amp;view_type=form' % (object.env['ir.config_parameter'].sudo().get_param('web.base.url'), object.id)\" style=\"background-color: #714B67; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;\">\n"
+"                        Ticketdetails anzeigen\n"
+"                    </a>\n"
+"                </div>\n"
+"                <t t-if=\"object.contact_person_calendar_link\">\n"
+"                    <p style=\"margin-top: 20px; font-size: 13px;\">Brauchen Sie einen Termin? Sie können direkt bei Ihrem Ansprechpartner buchen:</p>\n"
+"                    <div style=\"text-align: center; margin: 15px 0;\">\n"
+"                        <a t-att-href=\"object.contact_person_calendar_link\" style=\"background-color: #337ab7; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 13px; display: inline-block;\">\n"
+"                            Besprechung buchen\n"
+"                        </a>\n"
+"                    </div>\n"
+"                </t>\n"
+"            </div>\n"
+"        "
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<i class=\"fa fa-info-circle me-2\"/> Important Information"
+msgstr "<i class=\"fa fa-info-circle me-2\"/> Wichtige Informationen"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<i class=\"fa fa-map-signs me-2\"/>Stage Guide"
+msgstr "<i class=\"fa fa-map-signs me-2\"/>Phasenübersicht"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "<i class=\"fa fa-video-camera me-2\"/> Video Tutorial"
+msgstr "<i class=\"fa fa-video-camera me-2\"/> Video-Anleitung"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid ""
+"A client alias must be defined in the settings to create a ticket. Please "
+"contact your support team."
+msgstr ""
+"Um ein Ticket zu erstellen, muss in den Einstellungen ein Kundenalias "
+"hinterlegt sein. Bitte wenden Sie sich an Ihr Supportteam."
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_needaction
+msgid "Action Needed"
+msgstr "Aktion erforderlich"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__action_type
+msgid "Action Type"
+msgstr "Aktionstyp"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_ids
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekoration für Aktivitätsausnahme"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_state
+msgid "Activity State"
+msgstr "Aktivitätsstatus"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Symbol des Aktivitätstyps"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid ""
+"After sending, the ticket can no longer be edited. Do you want to send it "
+"now?"
+msgstr ""
+"Nach dem Senden kann das Ticket nicht mehr bearbeitet werden. Möchten Sie es"
+" jetzt senden?"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__approval_warning_date
+msgid "Approval Reminder Sent On"
+msgstr "Genehmigungserinnerung gesendet am"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Approve"
+msgstr "Genehmigen"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__done
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Approved"
+msgstr "Genehmigt"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Approved automatically: no answer within %(days)s days of delivery."
+msgstr ""
+"Automatisch genehmigt: keine Antwort innerhalb von %(days)s Tagen nach der "
+"Lieferung."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Archived"
+msgstr "Archiviert"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__attachment_file
+msgid "Attachment / Screenshot"
+msgstr "Anhang / Screenshot"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_attachment_count
+msgid "Attachment Count"
+msgstr "Anzahl Anhänge"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__approval_deadline
+msgid "Automatic Approval On"
+msgstr "Automatische Genehmigung am"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_tree
+msgid "Book Appointment"
+msgstr "Termin buchen"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__contact_person_calendar_link
+msgid "Calendar Link"
+msgstr "Kalenderlink"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__can_remind
+msgid "Can Be Reminded"
+msgstr "Erinnerung möglich"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket_wizard__action_type__cancel
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Cancel"
+msgstr "Stornieren"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Cancel Ticket"
+msgstr "Ticket stornieren"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Canceled"
+msgstr "Storniert"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__cancel
+msgid "Cancelled"
+msgstr "Storniert"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__central_task_id
+msgid "Central Task ID"
+msgstr "Zentrale Aufgaben-ID"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__central_uuid
+msgid "Central UUID"
+msgstr "Zentrale UUID"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__change
+msgid "Change Requested"
+msgstr "Änderung angefordert"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__contact_person_email
+msgid "Contact Email"
+msgstr "E-Mail des Ansprechpartners"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__contact_person_name
+msgid "Contact Person"
+msgstr "Ansprechpartner"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_res_users__customer_ticket_access
+msgid ""
+"Control access to Customer Ticket module. 'User' can only see their own "
+"tickets, 'Manager' can see all tickets."
+msgstr ""
+"Steuert den Zugriff auf das Modul Kundentickets. „Benutzer“ sehen nur eigene"
+" Tickets, „Manager“ sehen alle Tickets."
+
+#. module: customer_ticket
+#: model_terms:ir.actions.act_window,help:customer_ticket.action_customer_ticket
+msgid "Create your first support ticket"
+msgstr "Erstellen Sie Ihr erstes Supportticket"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__create_uid
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__create_uid
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__create_date
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__create_date
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: customer_ticket
+#: model:ir.model,name:customer_ticket.model_customer_ticket
+msgid "Customer Ticket"
+msgstr "Kundenticket"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_res_users__customer_ticket_access
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_users_form_customer_ticket
+msgid "Customer Ticket Access"
+msgstr "Zugriff auf Kundentickets"
+
+#. module: customer_ticket
+#: model:ir.model,name:customer_ticket.model_customer_ticket_help
+msgid "Customer Ticket Help Guide"
+msgstr "Hilfe zu Kundentickets"
+
+#. module: customer_ticket
+#: model:res.groups,name:customer_ticket.group_customer_ticket_manager
+msgid "Customer Ticket Manager"
+msgstr "Kundenticket-Manager"
+
+#. module: customer_ticket
+#: model:res.groups,name:customer_ticket.group_customer_ticket_user
+msgid "Customer Ticket User"
+msgstr "Kundenticket-Benutzer"
+
+#. module: customer_ticket
+#: model:mail.template,name:customer_ticket.email_template_ticket_approval_warning
+msgid "Customer Ticket: Automatic Approval Reminder"
+msgstr "Kundenticket: Erinnerung an automatische Genehmigung"
+
+#. module: customer_ticket
+#: model:mail.template,name:customer_ticket.email_template_ticket_delivery
+msgid "Customer Ticket: Delivery Notification"
+msgstr "Kundenticket: Lieferbenachrichtigung"
+
+#. module: customer_ticket
+#: model:mail.template,name:customer_ticket.email_template_ticket_on_hold
+msgid "Customer Ticket: On Hold Notification"
+msgstr "Kundenticket: Wartebenachrichtigung"
+
+#. module: customer_ticket
+#: model:mail.template,name:customer_ticket.email_template_ticket_on_hold_reminder
+msgid "Customer Ticket: On Hold Reminder"
+msgstr "Kundenticket: Warteerinnerung"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__delivery
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Delivered"
+msgstr "Geliefert"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__delivery_date
+msgid "Delivered On"
+msgstr "Geliefert am"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__description
+msgid "Description"
+msgstr "Beschreibung"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Description and Documents"
+msgstr "Beschreibung und Dokumente"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__reason
+msgid "Details / Reason"
+msgstr "Details / Grund"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_wizard_form
+msgid "Discard"
+msgstr "Verwerfen"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__display_name
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__display_name
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__unsent
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Drafts"
+msgstr "Entwürfe"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "E-mail:"
+msgstr "E-Mail:"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "File size too large! Screenshots must be a maximum of 2MB."
+msgstr "Datei zu groß! Screenshots dürfen höchstens 2 MB groß sein."
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__attachment_filename
+msgid "Filename"
+msgstr "Dateiname"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_follower_ids
+msgid "Followers"
+msgstr "Follower"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Follower (Partner)"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font-Awesome-Symbol, z. B. fa-tasks"
+
+#. module: customer_ticket
+#: model:web_tour.tour,rainbow_man_message:customer_ticket.help_tour
+msgid "Great! You've reached to the help guide."
+msgstr "Super! Sie haben die Hilfe erreicht."
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__has_message
+msgid "Has Message"
+msgstr "Hat Nachricht"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_tree
+msgid "Help"
+msgstr "Hilfe"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/help.py:0
+#: model:customer.ticket.help,name:customer_ticket.customer_ticket_help_static_data
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "Help & Guide"
+msgstr "Hilfe & Anleitung"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__id
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__id
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_exception_icon
+msgid "Icon"
+msgstr "Symbol"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Symbol für eine Ausnahmeaktivität."
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Falls markiert, erfordern neue Nachrichten Ihre Aufmerksamkeit."
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Falls markiert, haben einige Nachrichten einen Zustellfehler."
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__process
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "In Progress"
+msgstr "In Bearbeitung"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__instruction
+msgid "Instruction"
+msgstr "Anweisung"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_is_follower
+msgid "Is Follower"
+msgstr "Ist Follower"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__hold_reminder_date
+msgid "Last On Hold Reminder"
+msgstr "Letzte Warteerinnerung"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__last_reminder_date
+msgid "Last Reminder"
+msgstr "Letzte Erinnerung"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__last_central_update
+msgid "Last Support Update"
+msgstr "Letzte Aktualisierung des Supports"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__write_uid
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__write_uid
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__write_date
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__write_date
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__last_central_update
+msgid "Last change of stage, support note or contact person."
+msgstr "Letzte Änderung von Phase, Supportnotiz oder Ansprechpartner."
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__central_uuid
+msgid ""
+"Lets support recognise this ticket when it is sent again after a lost "
+"connection."
+msgstr ""
+"Damit erkennt der Support dieses Ticket, wenn es nach einem "
+"Verbindungsabbruch erneut gesendet wird."
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__res_users__customer_ticket_access__manager
+msgid "Manager: All Documents"
+msgstr "Manager: Alle Dokumente"
+
+#. module: customer_ticket
+#: model:res.groups,comment:customer_ticket.group_customer_ticket_manager
+msgid "Managers with access to all customer tickets"
+msgstr "Manager mit Zugriff auf alle Kundentickets"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_has_error
+msgid "Message Delivery error"
+msgstr "Zustellfehler"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_ids
+msgid "Messages"
+msgstr "Nachrichten"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Frist meiner Aktivität"
+
+#. module: customer_ticket
+#: model:ir.actions.act_window,name:customer_ticket.action_customer_ticket
+#: model:ir.ui.menu,name:customer_ticket.menu_customer_ticket
+msgid "My Tickets"
+msgstr "Meine Tickets"
+
+#. module: customer_ticket
+#: model:ir.ui.menu,name:customer_ticket.menu_customer_ticket_root
+msgid "Nametech Support"
+msgstr "Nametech Support"
+
+#. module: customer_ticket
+#. odoo-javascript
+#: code:addons/customer_ticket/static/src/js/ticket_tour.js:0
+msgid ""
+"Need help? Click here to view the system guide and watch the training video!"
+msgstr ""
+"Brauchen Sie Hilfe? Klicken Sie hier, um die Anleitung und das "
+"Schulungsvideo anzusehen!"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__draft
+msgid "New"
+msgstr "Neu"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Frist der nächsten Aktivität"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_summary
+msgid "Next Activity Summary"
+msgstr "Zusammenfassung der nächsten Aktivität"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_type_id
+msgid "Next Activity Type"
+msgstr "Typ der nächsten Aktivität"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__res_users__customer_ticket_access__none
+msgid "No Access"
+msgstr "Kein Zugriff"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "No appointment link could be found for your company representative!"
+msgstr "Für Ihren Ansprechpartner wurde kein Terminlink gefunden!"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Anzahl Aktionen"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__message_has_error_counter
+msgid "Number of errors"
+msgstr "Anzahl Fehler"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Anzahl Nachrichten, die eine Aktion erfordern"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Anzahl Nachrichten mit Zustellfehler"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__on_hold
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "On Hold"
+msgstr "Wartend"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__hold_reminder_count
+msgid "On Hold Reminders"
+msgstr "Warteerinnerungen"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__on_hold_date
+msgid "On Hold Since"
+msgstr "Wartend seit"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Only drafts can be deleted. Cancel the ticket instead."
+msgstr ""
+"Nur Entwürfe können gelöscht werden. Stornieren Sie stattdessen das Ticket."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Open Tickets"
+msgstr "Offene Tickets"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/wizard/ticket_wizard.py:0
+msgid "Please briefly explain the reason for cancellation below:"
+msgstr "Bitte erläutern Sie unten kurz den Grund für die Stornierung:"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Please describe your request before sending the ticket."
+msgstr "Bitte beschreiben Sie Ihr Anliegen, bevor Sie das Ticket senden."
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/wizard/ticket_wizard.py:0
+msgid "Please enter your request details below:"
+msgstr "Bitte geben Sie unten die Details Ihrer Anfrage ein:"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/wizard/ticket_wizard.py:0
+msgid "Please fill in the details."
+msgstr "Bitte füllen Sie die Details aus."
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/wizard/ticket_wizard.py:0
+msgid "Please write your answer first."
+msgstr "Bitte schreiben Sie zuerst Ihre Antwort."
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__queue
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Queued"
+msgstr "Eingeplant"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_tree
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Reminder sent to support."
+msgstr "Erinnerung an den Support gesendet."
+
+#. module: customer_ticket
+#: model:mail.template,subject:customer_ticket.email_template_ticket_on_hold_reminder
+msgid "Reminder: Ticket {{ object.ticket_number }} Is Waiting for Your Answer"
+msgstr "Erinnerung: Ticket {{ object.ticket_number }} wartet auf Ihre Antwort"
+
+#. module: customer_ticket
+#: model:mail.template,subject:customer_ticket.email_template_ticket_approval_warning
+msgid ""
+"Reminder: Ticket {{ object.ticket_number }} Will Be Approved Automatically"
+msgstr ""
+"Erinnerung: Ticket {{ object.ticket_number }} wird automatisch genehmigt"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__hold_reply_date
+msgid "Replied On"
+msgstr "Beantwortet am"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__reply_body
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket_wizard__action_type__reply
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Reply"
+msgstr "Antworten"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Reply to Support"
+msgstr "Dem Support antworten"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket_wizard__action_type__change
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Request Change"
+msgstr "Änderung anfordern"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwortlicher Benutzer"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Security Limit: You cannot open more than 10 tickets per day."
+msgstr ""
+"Sicherheitslimit: Sie können nicht mehr als 10 Tickets pro Tag eröffnen."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Send"
+msgstr "Senden"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_tree
+msgid "Send Reminder"
+msgstr "Erinnerung senden"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__sent_date
+msgid "Sent On"
+msgstr "Gesendet am"
+
+#. module: customer_ticket
+#: model:mail.template,subject:customer_ticket.email_template_ticket_delivery
+msgid "Solution Ready! Ticket {{ object.ticket_number }} Has Been Delivered"
+msgstr "Lösung bereit! Ticket {{ object.ticket_number }} wurde geliefert"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__stage
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Stage"
+msgstr "Phase"
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status anhand der Aktivitäten\n"
+"Überfällig: Frist bereits abgelaufen\n"
+"Heute: Aktivität ist heute\n"
+"Geplant: Zukünftige Aktivitäten."
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__name
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Subject"
+msgstr "Betreff"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_wizard_form
+msgid "Submit"
+msgstr "Absenden"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__confirmation_status
+msgid "Support Note"
+msgstr "Supportnotiz"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_tree
+msgid "Support Tickets"
+msgstr "Supporttickets"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid ""
+"Support could not be reached. Nothing was sent; please try again in a few "
+"minutes."
+msgstr ""
+"Der Support ist nicht erreichbar. Es wurde nichts gesendet; bitte versuchen "
+"Sie es in einigen Minuten erneut."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "System Training Video"
+msgstr "Schulungsvideo"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid ""
+"The screenshots are too large to send. Please remove some or make them "
+"smaller."
+msgstr ""
+"Die Screenshots sind zu groß zum Senden. Bitte entfernen Sie einige oder "
+"verkleinern Sie sie."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid ""
+"This is a draft. Edit it as long as you like; support receives it when you "
+"click <b>Send</b>."
+msgstr ""
+"Dies ist ein Entwurf. Bearbeiten Sie ihn, solange Sie möchten; der Support "
+"erhält ihn, wenn Sie auf <b>Senden</b> klicken."
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "This ticket has already been sent."
+msgstr "Dieses Ticket wurde bereits gesendet."
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "This ticket has been sent to support and can no longer be edited."
+msgstr ""
+"Dieses Ticket wurde an den Support gesendet und kann nicht mehr bearbeitet "
+"werden."
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_wizard__ticket_id
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Ticket"
+msgstr "Ticket"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_wizard_form
+msgid "Ticket Action"
+msgstr "Ticketaktion"
+
+#. module: customer_ticket
+#: model:ir.model,name:customer_ticket.model_customer_ticket_wizard
+msgid "Ticket Action Wizard"
+msgstr "Assistent für Ticketaktionen"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__ticket_number
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_search
+msgid "Ticket No"
+msgstr "Ticketnummer"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Ticket Subject..."
+msgstr "Betreff des Tickets..."
+
+#. module: customer_ticket
+#: model:ir.actions.server,name:customer_ticket.ir_cron_pull_ticket_stages_ir_actions_server
+msgid "Ticket Support: Pull Stages from Central"
+msgstr "Ticketsupport: Phasen von der Zentrale abrufen"
+
+#. module: customer_ticket
+#: model:ir.actions.server,name:customer_ticket.customer_ticket_cron_follow_up_ir_actions_server
+msgid "Ticket Support: Reminders and Automatic Approval"
+msgstr "Ticketsupport: Erinnerungen und automatische Genehmigung"
+
+#. module: customer_ticket
+#: model:mail.template,subject:customer_ticket.email_template_ticket_on_hold
+msgid "Ticket {{ object.ticket_number }} is On Hold - Action Required"
+msgstr "Ticket {{ object.ticket_number }} wartet - Aktion erforderlich"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket_help__name
+msgid "Title"
+msgstr "Titel"
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_wizard_form
+msgid "Type here..."
+msgstr "Hier eingeben..."
+
+#. module: customer_ticket
+#: model:ir.model.fields,help:customer_ticket.field_customer_ticket__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Typ der Ausnahmeaktivität im Datensatz."
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__customer_ticket__stage__review
+msgid "Under Review"
+msgstr "In Prüfung"
+
+#. module: customer_ticket
+#: model:ir.model.fields,field_description:customer_ticket.field_customer_ticket__is_urgent
+msgid "Urgent"
+msgstr "Dringend"
+
+#. module: customer_ticket
+#: model:ir.model.fields.selection,name:customer_ticket.selection__res_users__customer_ticket_access__user
+msgid "User: Own Documents"
+msgstr "Benutzer: Eigene Dokumente"
+
+#. module: customer_ticket
+#: model:res.groups,comment:customer_ticket.group_customer_ticket_user
+msgid "Users with access to their own customer tickets"
+msgstr "Benutzer mit Zugriff auf ihre eigenen Kundentickets"
+
+#. module: customer_ticket
+#: model_terms:ir.actions.act_window,help:customer_ticket.action_customer_ticket
+msgid "Write it as a draft, add screenshots and click Send when it is ready."
+msgstr ""
+"Schreiben Sie es als Entwurf, fügen Sie Screenshots hinzu und klicken Sie "
+"auf Senden, wenn es fertig ist."
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/wizard/ticket_wizard.py:0
+msgid "Write your answer to support below. You can paste screenshots."
+msgstr ""
+"Schreiben Sie unten Ihre Antwort an den Support. Sie können Screenshots "
+"einfügen."
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid ""
+"You can send a reminder when support has not updated the ticket for %(days)s"
+" days."
+msgstr ""
+"Sie können eine Erinnerung senden, wenn der Support das Ticket seit %(days)s"
+" Tagen nicht aktualisiert hat."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"You can watch our 5-minute training video to learn how to use the ticketing "
+"system efficiently."
+msgstr ""
+"In unserem 5-minütigen Schulungsvideo erfahren Sie, wie Sie das Ticketsystem"
+" effizient nutzen."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_form
+msgid "Your Contact Person:"
+msgstr "Ihr Ansprechpartner:"
+
+#. module: customer_ticket
+#. odoo-python
+#: code:addons/customer_ticket/models/ticket.py:0
+msgid "Your reminder has been sent to support."
+msgstr "Ihre Erinnerung wurde an den Support gesendet."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"• A new ticket is a draft: you can edit it until you click \"Send\". After "
+"sending it can no longer be edited."
+msgstr ""
+"• Ein neues Ticket ist ein Entwurf: Sie können es bearbeiten, bis Sie auf "
+"„Senden“ klicken. Danach kann es nicht mehr bearbeitet werden."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "• Daily Limit: You can open a maximum of 10 tickets per day."
+msgstr "• Tageslimit: Sie können höchstens 10 Tickets pro Tag eröffnen."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"• If support has not updated your ticket for 5 days, a \"Send Reminder\" "
+"button appears in the list and on the ticket."
+msgstr ""
+"• Wenn der Support Ihr Ticket seit 5 Tagen nicht aktualisiert hat, erscheint"
+" in der Liste und im Ticket die Schaltfläche „Erinnerung senden“."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "• Ticket stages are automatically updated every 3 hours."
+msgstr "• Die Ticketphasen werden automatisch alle 3 Stunden aktualisiert."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid ""
+"• When a ticket is on hold, use the \"Reply\" button to send us your answer."
+" We remind you by e-mail every 5 days, at most 3 times."
+msgstr ""
+"• Wenn ein Ticket wartet, senden Sie uns Ihre Antwort über die Schaltfläche "
+"„Antworten“. Wir erinnern Sie alle 5 Tage per E-Mail, höchstens 3-mal."
+
+#. module: customer_ticket
+#: model_terms:ir.ui.view,arch_db:customer_ticket.view_customer_ticket_help_form
+msgid "• You can use the \"Refresh\" button to check the latest status instantly."
+msgstr ""
+"• Mit der Schaltfläche „Aktualisieren“ sehen Sie sofort den neuesten Stand."

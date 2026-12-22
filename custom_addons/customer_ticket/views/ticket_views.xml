@@ -14,6 +14,28 @@
             <form string="Ticket">
                 <header>
                     <div class="d-flex gap-2">
+                        <button name="action_send"
+                                type="object"
+                                string="Send"
+                                class="btn-primary"
+                                icon="fa-paper-plane"
+                                confirm="After sending, the ticket can no longer be edited. Do you want to send it now?"
+                                invisible="stage != 'unsent'"/>
+
+                        <button name="action_open_reply_wizard"
+                                type="object"
+                                string="Reply"
+                                class="btn-primary"
+                                icon="fa-reply"
+                                invisible="stage != 'on_hold'"/>
+
+                        <button name="action_remind"
+                                type="object"
+                                string="Send Reminder"
+                                class="btn-warning"
+                                icon="fa-bell"
+                                invisible="not can_remind"/>
+
                         <button name="action_approve"
                                 type="object"
                                 string="Approve"
@@ -30,11 +52,18 @@
                                 type="object"
                                 string="Cancel"
                                 class="btn-danger"
-                                invisible="stage in ['done', 'cancel','delivery','process']"/>
+                                invisible="stage in ['unsent', 'done', 'cancel', 'delivery', 'process']"/>
                     </div>
                     <field name="stage" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
+                <div class="alert alert-info mb-0" role="status" invisible="stage != 'unsent'">
+                    This is a draft. Edit it as long as you like; support receives it when you click <b>Send</b>.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not approval_deadline">
+                    <b>Important:</b> please approve this ticket or request a change. Without an answer it is approved automatically on <field name="approval_deadline" class="fw-bold oe_inline"/>.
+                </div>
                 <sheet>
+                    <field name="can_remind" invisible="1"/>
                     <div class="oe_title">
                         <label for="ticket_number"/>
                         <h1>
@@ -42,12 +71,12 @@
                         </h1>
                         <label for="name"/>
                         <h2>
-                            <field name="name" placeholder="Ticket Subject..." readonly="id != False"/>
+                            <field name="name" placeholder="Ticket Subject..." readonly="stage != 'unsent'"/>
                         </h2>
                     </div>
                     <group>
                         <group>
-                            <field name="is_urgent" readonly="id != False"/>
+                            <field name="is_urgent" readonly="stage != 'unsent'"/>
                             <field name="central_task_id" groups="base.group_no_one"/>
                         </group>
                         <group>
@@ -64,8 +93,8 @@
                     </group>
                     <notebook>
                         <page string="Description and Documents" name="description">
-                            <field name="description" readonly="id != False"/>
-                            <field name="attachment_file" filename="attachment_filename" widget="binary" string="Ekran Görüntüsü / Dosya" readonly="id != False"/>
+                            <field name="description" readonly="stage != 'unsent'"/>
+                            <field name="attachment_file" filename="attachment_filename" widget="binary" readonly="stage != 'unsent'"/>
                         </page>
                     </notebook>
                 </sheet>
@@ -83,6 +112,7 @@
                 <field name="ticket_number" string="Ticket No"/>
 
                 <!-- Hızlı Filtreler -->
+                <filter string="Drafts" name="filter_unsent" domain="[('stage', '=', 'unsent')]"/>
                 <filter string="Open Tickets"
                     name="filter_open_tickets"
                     domain="[('stage', 'not in', ['done', 'cancel'])]"/>
@@ -123,11 +153,12 @@
                             display="always"/>
                 </header>
                 <field name="contact_person_calendar_link" column_invisible="1"/>
+                <field name="can_remind" column_invisible="1"/>
                 <field name="is_urgent" widget="boolean_favorite" nolabel="1"/>
                 <field name="ticket_number"/>
                 <field name="name"/>
                 <field name="stage" widget="badge"
-                       decoration-muted="stage == 'draft'"
+                       decoration-muted="stage in ('unsent', 'draft')"
                        decoration-primary="stage == 'process'"
                        decoration-warning="stage == 'on_hold'"
                        decoration-info="stage in ('queue','review')"
@@ -139,7 +170,14 @@
                         icon="fa-calendar"
                         class="btn-link text-primary"
                         invisible="not contact_person_calendar_link or stage in ('draft', 'cancel','done')"/>
+                <button name="action_remind"
+                        string="Send Reminder"
+                        type="object"
+                        icon="fa-bell"
+                        class="btn-link text-warning"
+                        invisible="not can_remind"/>
                 <field name="confirmation_status" readonly="1"/>
+                <field name="last_central_update" optional="hide"/>
                 <field name="write_date"/>
                 <field name="create_uid" optional="hide"/>
                 <field name="create_date" optional="hide"/>
@@ -154,12 +192,17 @@
         <field name="view_mode">list,form</field>
 
         <field name="context">{'search_default_filter_open_tickets': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first support ticket</p>
+            <p>Write it as a draft, add screenshots and click Send when it is ready.</p>
+        </field>
         <field name="search_view_id" ref="view_customer_ticket_search"/>
     </record>
 
     <menuitem id="menu_customer_ticket_root"
               name="Nametech Support"
               sequence="100"
+              groups="group_customer_ticket_user"
               web_icon="customer_ticket,static/description/icon.png"/>
     <menuitem id="menu_customer_ticket" name="My Tickets" parent="menu_customer_ticket_root" action="action_customer_ticket" sequence="10"/>
 </odoo>

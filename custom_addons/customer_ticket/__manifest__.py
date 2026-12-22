@@ -1,24 +1,27 @@
 {
     'name': 'Customer Support Ticket',
-    'version': '19.0.2.0.0',
+    'version': '19.0.3.0.0',
     'category': 'Services',
-    'summary': 'Müşteri destek talepleri için bilet yönetimi modülü.',
+    'summary': 'Create support tickets and follow them until approval',
     'description': """
-        Müşteri Destek Ticket Modülü
-        ============================
-        Bu modül, müşterilerin destek taleplerini oluşturmasını, 
-        takip etmesini ve yönetmesini sağlar.
+        Customer Support Ticket
+        =======================
+        Customers write tickets as drafts, send them to NameTech support, follow
+        their stage, remind support, reply, and approve or reject the delivery.
     """,
-    'author': 'NametechBV',
+    'author': 'NameTech Solutions BV',
+    'website': 'https://nametech.be',
     'license': 'LGPL-3',
     'depends': [
         'base',
         'mail',
         'web',
-        'web_tour'
+        'web_tour',
     ],
     'data': [
+        'security/customer_ticket_security.xml',
         'security/ir.model.access.csv',
+        'data/lilaris_data.xml',
         'views/ticket_views.xml',
         'data/ir_cron.xml',
         'wizard/ticket_wizard_view.xml',

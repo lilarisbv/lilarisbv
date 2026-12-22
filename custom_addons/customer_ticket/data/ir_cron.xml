@@ -10,5 +10,14 @@
             <field name="interval_type">hours</field>
             <field name="active">True</field>
         </record>
+        <record id="customer_ticket_cron_follow_up" model="ir.cron">
+            <field name="name">Ticket Support: Reminders and Automatic Approval</field>
+            <field name="model_id" ref="model_customer_ticket"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_follow_up()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
     </data>
 </odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lilaris only: this database does not have base_nametech, which holds the client alias for
+     other customers and would install the website shop here. -->
+<odoo>
+    <function model="ir.config_parameter" name="set_param">
+        <value>base_nametech.client_alias</value>
+        <value>lilaris</value>
+    </function>
+
+    <!-- Every internal user keeps access to all tickets, as before the access groups existed.
+         A function, because base.group_user is noupdate: a record would be skipped on update. -->
+    <function model="res.groups" name="write">
+        <value eval="[ref('base.group_user')]"/>
+        <value eval="{'implied_ids': [(4, ref('customer_ticket.group_customer_ticket_manager'))]}"/>
+    </function>
+</odoo>

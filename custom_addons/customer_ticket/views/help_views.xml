@@ -47,10 +47,16 @@
                         <h4 class="text-primary fw-bold mb-3 mt-5 border-bottom pb-2">
                             <i class="fa fa-info-circle me-2"/> Important Information
                         </h4>
+                        <div class="alert alert-warning" role="alert">
+                            <b>Important:</b> A delivered ticket is approved automatically if you neither approve it nor request a change within 10 days. We send you a reminder 3 days before.
+                        </div>
                         <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent">• A new ticket is a draft: you can edit it until you click "Send". After sending it can no longer be edited.</li>
                             <li class="list-group-item bg-transparent">• Daily Limit: You can open a maximum of 10 tickets per day.</li>
                             <li class="list-group-item bg-transparent">• Ticket stages are automatically updated every 3 hours.</li>
                             <li class="list-group-item bg-transparent">• You can use the "Refresh" button to check the latest status instantly.</li>
+                            <li class="list-group-item bg-transparent">• If support has not updated your ticket for 5 days, a "Send Reminder" button appears in the list and on the ticket.</li>
+                            <li class="list-group-item bg-transparent">• When a ticket is on hold, use the "Reply" button to send us your answer. We remind you by e-mail every 5 days, at most 3 times.</li>
                         </ul>
 
                         <!-- 3. BÖLÜM: AŞAMA ANLAMLARI -->
@@ -68,6 +74,7 @@
                             </div>
                             <div class="col-md-6 ps-4">
                                 <ul class="list-unstyled ps-2">
+                                    <li class="mb-2"><b>[Draft]:</b> Not sent yet. Support cannot see it.</li>
                                     <li class="mb-2"><b>[New]:</b> Your request has been received.</li>
                                     <li class="mb-2"><b>[Queued]:</b> Your request has been reviewed and scheduled.</li>
                                     <li class="mb-2"><b>[In Progress]:</b> Our development team has started working on your request.</li>
